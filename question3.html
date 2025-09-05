@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solution for question 3</title>
+  </head>
+  <body>
+    <h2>Kiểm tra số ngày trong tháng</h2>
+    <div>
+      <input type="text" id="monthYearInput" placeholder="MM/yyyy" />
+      <button onclick="addMonthYear()">Add</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Tháng/năm</th>
+          <th>Số ngày</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <script>
+      function isLeapYear(year) {
+        if (year % 4 === 0 && year % 100 !== 0) {
+          return true;
+        } else if (year % 100 === 0 && year % 400 !== 0) {
+          return false;
+        } else if (year % 400 === 0) {
+          return true;
+        } else {
+          return false;
+        }
+      }
+
+      function getDay(month, year) {
+        switch (month) {
+          case 1:
+          case 3:
+          case 5:
+          case 7:
+          case 8:
+          case 10:
+          case 12:
+            return 31;
+          case 4:
+          case 6:
+          case 9:
+          case 11:
+            return 30;
+          case 2:
+            return isLeapYear(year) ? 29 : 28;
+        }
+      }
+
+      function addMonthYear() {
+        let input = document.getElementById("monthYearInput").value.trim();
+        let month = parseInt(input.slice(0, 2));
+        let year = parseInt(input.slice(3));
+
+        if (input.length !== 7) {
+          alert("Hãy nhập đúng 7 ký tự MM/yyyy");
+          return;
+        }
+        if (input[2] !== "/") {
+          alert("Hãy nhập đúng format MM/yyyy");
+          return;
+        }
+        if (
+          isNaN(month) ||
+          isNaN(year) ||
+          month < 1 ||
+          month > 12 ||
+          year <= 0
+        ) {
+          alert("Ngày tháng không hợp lệ!");
+          return;
+        }
+
+        let day = getDay(month, year);
+
+        let tbody = document.getElementById("tableBody");
+        let row = `<tr>
+            <td>${input}</td>
+            <td>${day}</td>
+            </tr>`;
+        tbody.innerHTML += row;
+
+        document.getElementById("monthYearInput").value = "";
+      }
+    </script>
+  </body>
+</html>
